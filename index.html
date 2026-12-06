@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FundiQuote UG — free invoice &amp; quotation maker for Ugandan fundis</title>
+<meta name="description" content="Make professional quotations and invoices in UGX, add MTN/Airtel MoMo payment details, share on WhatsApp, print or save as PDF. Free web tool by Maf6 (Uganda).">
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17201a;--mut:#5c6b60;--acc:#177245;--acc2:#0b3d24;--line:#d8e2da;--warn:#fff7e0}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,'Segoe UI',Arial;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:26px;margin:6px 0 2px}.tag{color:var(--mut);margin:0 0 16px;line-height:1.5}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:17px;margin:2px 0 12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font-size:12px;color:var(--mut);text-align:left;padding:6px 4px}
+td{padding:4px} td input{padding:8px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600}
+.pri{background:var(--acc);color:#fff}.sec{background:#e6efe8;color:var(--acc2)}
+.danger{background:#fdecec;color:#8c1d18;padding:6px 10px}
+.tot{display:flex;justify-content:space-between;padding:7px 0;border-top:1px dashed var(--line)}
+.tot.grand{font-size:19px;font-weight:800;border-top:2px solid var(--acc2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.doc .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--acc);padding-bottom:12px}
+.doc h2{font-size:24px;margin:0;color:var(--acc2)}
+.doc table th{border-bottom:1px solid var(--line)}
+.doc td{border-bottom:1px solid #eef2ee;padding:9px 4px}
+.note{font-size:13px;color:var(--mut);line-height:1.55}
+.credit{margin-top:18px;background:var(--warn);border:1px solid #eed98a;border-radius:12px;padding:14px;line-height:1.55}
+.credit a{color:var(--acc2);font-weight:700}
+@media print{body>*{display:none} #printArea{display:block!important;border:0;border-radius:0;padding:0}
+ #printArea .credit{display:none}}
+</style></head><body>
+<div class="wrap">
+<p style="margin:0;color:var(--acc);font-weight:700">🇺🇬 MADE FOR UGANDAN FUNDIS — FREE</p>
+<h1>FundiQuote UG</h1>
+<p class="tag">Quotation &amp; invoice maker for electricians, plumbers, fundis, workshops and small service businesses.
+Type the job, get a clean document in <b>UGX</b>, add your <b>MTN / Airtel MoMo</b> details, share it on WhatsApp or print it.
+Everything stays on your phone/computer — nothing is uploaded.</p>
+
+<div class="layout">
+<section class="card"><h2>1 · Your details &amp; the job</h2>
+<label>Business / fundi name</label><input id="biz" placeholder="e.g. Kato Electrical Services">
+<div class="row"><div><label>Phone / WhatsApp</label><input id="bizPhone" placeholder="07XX XXX XXX"></div>
+<div><label>Location / area</label><input id="bizArea" placeholder="e.g. Kira, Wakiso"></div></div>
+<div class="row"><div><label>Document type</label><select id="docType"><option>Quotation</option><option>Invoice</option><option>Receipt</option></select></div>
+<div><label>Document no.</label><input id="docNo" placeholder="FQ-001"></div></div>
+<label>Customer name</label><input id="cust" placeholder="e.g. Mrs Namono">
+<label>Customer phone (optional)</label><input id="custPhone" placeholder="07XX XXX XXX">
+<div class="row"><div><label>Date</label><input id="date" type="date"></div>
+<div><label>Valid until</label><input id="valid" type="date"></div></div>
+
+<h2 style="margin-top:20px">2 · Items</h2>
+<table><thead><tr><th style="width:46%">Description</th><th>Qty</th><th>Unit price (UGX)</th><th class="num">Amount</th><th></th></tr></thead>
+<tbody id="items"></tbody></table>
+<button class="sec" id="addItem" type="button">＋ Add item</button>
+<button class="sec" id="sample" type="button">Load sample job</button>
+
+<div class="row"><div><label>VAT (18%)</label><select id="vat"><option value="0">No VAT</option><option value="0.18">Add 18% VAT</option></select></div>
+<div><label>Deposit % (optional)</label><input id="deposit" type="number" min="0" max="100" placeholder="e.g. 50"></div></div>
+<label>Payment instructions</label>
+<textarea id="payInstr" rows="2" placeholder="e.g. Pay to MTN MoMo 0772 XXX XXX (Kato Musa) before work starts. Balance on completion."></textarea>
+<div class="row"><div><label>MTN MoMo number</label><input id="mtn" placeholder="0772 ..."></div>
+<div><label>Airtel Money number</label><input id="airtel" placeholder="0701 ..."></div></div>
+<label>Notes / terms</label><textarea id="notes" rows="2" placeholder="e.g. Price includes labour only; materials billed separately. Work guaranteed 30 days."></textarea>
+<div class="actions">
+<button class="pri" id="shareWa" type="button">💬 Share on WhatsApp</button>
+<button class="sec" id="printBtn" type="button">🖨 Print / Save as PDF</button>
+<button class="danger" id="clearBtn" type="button">Clear</button></div>
+<p class="note">Your entries auto-save in this browser only. Use “Print / Save as PDF” to send the document anywhere.</p>
+</section>
+
+<section><div class="doc" id="printArea">
+<div class="head"><div><h2 id="dType">Quotation</h2>
+<div id="dBiz" style="font-weight:700;margin-top:4px"></div><div id="dBizMeta" class="note"></div></div>
+<div class="num"><div id="dNo" style="font-weight:700"></div><div id="dDate" class="note"></div><div id="dValid" class="note"></div></div></div>
+<p style="margin:14px 0 4px">Customer: <b id="dCust"></b> <span id="dCustPhone" class="note"></span></p>
+<table><thead><tr><th>Description</th><th>Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead>
+<tbody id="dItems"></tbody></table>
+<div style="margin-top:10px">
+<div class="tot"><span>Subtotal</span><span id="dSub" class="num"></span></div>
+<div class="tot" id="rowVat" style="display:none"><span>VAT 18%</span><span id="dVat" class="num"></span></div>
+<div class="tot grand"><span>Total (UGX)</span><span id="dGrand" class="num"></span></div>
+<div class="tot" id="rowDep" style="display:none"><span id="dDepLabel">Deposit due</span><span id="dDep" class="num"></span></div>
+</div>
+<div id="dPay" style="margin-top:14px;line-height:1.6"></div>
+<div id="dNotes" class="note" style="margin-top:10px;white-space:pre-line"></div>
+<p class="note" style="margin-top:16px">Thank you for your business. — <span id="dSign"></span></p>
+</div>
+<div class="credit">📱 <b>FundiQuote UG</b> — free web edition by <b>Maf6</b> (Mboowa Alizaid, Uganda).
+More tools &amp; packs: <a href="https://mboowaalizaid.gumroad.com/" target="_blank" rel="noopener">Gumroad store ↗</a> ·
+<a href="https://mboowaalizaid4-boop.github.io/maf6-arcade/">Maf6 Arcade games</a></div>
+</section>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'UGX '+Math.round(n).toLocaleString('en-US');
+const ids=['biz','bizPhone','bizArea','docType','docNo','cust','custPhone','date','valid','vat','deposit','payInstr','mtn','airtel','notes'];
+let items=[{d:'',q:1,p:''}];
+function todayPlus(d){const t=new Date();t.setDate(t.getDate()+d);return t.toISOString().slice(0,10)}
+function save(){const o={};ids.forEach(i=>{const el=$(i);if(el)o[i]=el.value});o.items=items;localStorage.setItem('fundiquote_ug',JSON.stringify(o))}
+function load(){try{const o=JSON.parse(localStorage.getItem('fundiquote_ug'));if(!o)return false;
+ ids.forEach(i=>{if(o[i]!==undefined&&$(i))$(i).value=o[i]});if(o.items&&o.items.length)items=o.items;return true}catch(e){return false}}
+function renderItems(){
+ const tb=$('items');tb.innerHTML='';
+ items.forEach((it,idx)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input value="${escapeHtml(it.d)}" data-k="d" data-i="${idx}" placeholder="e.g. Install outdoor light"></td>
+  <td><input type="number" min="0" step="1" value="${it.q}" data-k="q" data-i="${idx}"></td>
+  <td><input type="number" min="0" step="100" value="${it.p}" data-k="p" data-i="${idx}" placeholder="150000"></td>
+  <td class="num">${fmt((+it.q||0)*(+it.p||0))}</td>
+  <td><button class="danger" data-del="${idx}" type="button">✕</button></td>`;
+  tb.appendChild(tr)});
+ tb.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{
+  const i=+el.dataset.i,k=el.dataset.k;items[i][k]=el.value;save();render();renderItemsAmountsOnly()}));
+ tb.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{items.splice(+b.dataset.del,1);if(!items.length)items.push({d:'',q:1,p:''});save();renderItems();render()}));
+}
+function renderItemsAmountsOnly(){/* amounts recomputed on full render via input handler order */}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function calc(){let sub=0;items.forEach(it=>sub+=(+it.q||0)*(+it.p||0));
+ const vat=sub*(parseFloat($('vat').value)||0);return{sub,vat,grand:sub+vat}}
+function render(){
+ const{sub,vat,grand}=calc();
+ $('dType').textContent=($('docType').value||'Quotation').toUpperCase();
+ $('dBiz').textContent=$('biz').value||'Your Business';
+ $('dBizMeta').textContent=[$('bizPhone').value,$('bizArea').value].filter(Boolean).join(' · ');
+ $('dNo').textContent=$('docNo').value?('No: '+$('docNo').value):'';
+ $('dDate').textContent=$('date').value?('Date: '+$('date').value):'';
+ $('dValid').textContent=($('docType').value==='Quotation'&&$('valid').value)?('Valid until: '+$('valid').value):'';
+ $('dCust').textContent=$('cust').value||'—';
+ $('dCustPhone').textContent=$('custPhone').value?('· '+$('custPhone').value):'';
+ const tb=$('dItems');tb.innerHTML='';
+ items.filter(it=>it.d||+it.p).forEach(it=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${escapeHtml(it.d)||'—'}</td><td>${escapeHtml(it.q)}</td><td class="num">${fmt(+it.p||0)}</td><td class="num">${fmt((+it.q||0)*(+it.p||0))}</td>`;tb.appendChild(tr)});
+ if(!tb.children.length)tb.innerHTML='<tr><td colspan="4" class="note">Add items on the left-form to see them here.</td></tr>';
+ $('dSub').textContent=fmt(sub);
+ $('rowVat').style.display=vat?'flex':'none';$('dVat').textContent=fmt(vat);
+ $('dGrand').textContent=fmt(grand);
+ const depPct=parseFloat($('deposit').value)||0;
+ $('rowDep').style.display=depPct?'flex':'none';
+ if(depPct){$('dDepLabel').textContent=`Deposit (${depPct}%) due to start`; $('dDep').textContent=fmt(grand*depPct/100)}
+ let pay=[];
+ if($('payInstr').value)pay.push(escapeHtml($('payInstr').value));
+ if($('mtn').value)pay.push('<b>MTN MoMo:</b> '+escapeHtml($('mtn').value));
+ if($('airtel').value)pay.push('<b>Airtel Money:</b> '+escapeHtml($('airtel').value));
+ $('dPay').innerHTML=pay.length?('<b>How to pay</b><br>'+pay.join('<br>')):'';
+ $('dNotes').textContent=$('notes').value||'';
+ $('dSign').textContent=$('biz').value||'';
+}
+function waText(){const{sub,vat,grand}=calc();const depPct=parseFloat($('deposit').value)||0;
+ let L=[`${$('docType').value} ${$('docNo').value||''} — ${$('biz').value||'FundiQuote UG'}`,''];
+ if($('cust').value)L.push(`Customer: ${$('cust').value}`);
+ items.filter(it=>it.d||+it.p).forEach(it=>L.push(`• ${it.d||'Item'} x${it.q||0} — ${fmt((+it.q||0)*(+it.p||0))}`));
+ L.push('',`Total: ${fmt(grand)}`);
+ if(vat)L.push(`(incl. VAT ${fmt(vat)})`);
+ if(depPct)L.push(`Deposit to start (${depPct}%): ${fmt(grand*depPct/100)}`);
+ if($('mtn').value)L.push(`MTN MoMo: ${$('mtn').value}`);
+ if($('airtel').value)L.push(`Airtel Money: ${$('airtel').value}`);
+ if($('payInstr').value)L.push($('payInstr').value);
+ if($('valid').value&&$('docType').value==='Quotation')L.push(`Valid until: ${$('valid').value}`);
+ L.push('','Sent with FundiQuote UG (free tool by Maf6)');
+ return L.join('\n')}
+$('addItem').onclick=()=>{items.push({d:'',q:1,p:''});save();renderItems();render()};
+$('sample').onclick=()=>{items=[{d:'Supply & install 3 outdoor wall lights',q:3,p:65000},{d:'Labour — wiring & fitting (half day)',q:1,p:120000},{d:'Circuit breaker & cable',q:1,p:85000}];
+ $('biz').value=$('biz').value||'Sample Fundi Services';$('cust').value='Mrs Namono';$('deposit').value=50;
+ $('payInstr').value='Pay deposit to MTN MoMo before work starts. Balance on completion.';
+ save();renderItems();render()};
+$('clearBtn').onclick=()=>{if(confirm('Clear all fields?')){localStorage.removeItem('fundiquote_ug');location.reload()}};
+$('printBtn').onclick=()=>window.print();
+$('shareWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(waText()),'_blank')};
+ids.forEach(i=>{const el=$(i);if(el)el.addEventListener('input',()=>{save();render()})});
+const had=load();
+if(!had){$('date').value=todayPlus(0);$('valid').value=todayPlus(14);$('docNo').value='FQ-'+String(Math.floor(100+Math.random()*900))}
+renderItems();render();
+</script></body></html>
